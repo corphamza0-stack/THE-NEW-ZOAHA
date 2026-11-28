@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zoha AI — Your Friend</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #0f172a; color: #fff; }
+  header { text-align: center; padding: 24px 16px 8px; }
+  h1 { margin: 0; font-size: 32px; }
+  p.sub { color: #94a3b8; margin: 6px 0 0; }
+  .character { width: 160px; height: 160px; margin: 18px auto; border-radius: 50%;
+    background: linear-gradient(135deg, #fda4af, #c4b5fd); display: flex;
+    align-items: center; justify-content: center; font-size: 72px;
+    animation: breathe 4s ease-in-out infinite; }
+  @keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+  .emotion { text-align: center; color: #fda4af; font-style: italic; }
+  .chat { max-width: 720px; margin: 16px auto; background: #1e293b; border-radius: 12px;
+    padding: 16px; min-height: 180px; }
+  .row { max-width: 720px; margin: 0 auto; display: flex; gap: 8px; padding: 0 16px; }
+  input { flex: 1; padding: 12px; border-radius: 8px; border: none; font-size: 16px; }
+  button { padding: 12px 16px; border-radius: 8px; border: none; cursor: pointer;
+    background: #fda4af; color: #0f172a; font-weight: 700; }
+  button.secondary { background: #334155; color: #fff; }
+  .controls { max-width: 720px; margin: 12px auto; display: flex; gap: 8px;
+    flex-wrap: wrap; padding: 0 16px 24px; }
+  .note { max-width: 720px; margin: 0 auto; padding: 0 16px 24px; color: #94a3b8; font-size: 14px; }
+  .picks { max-width: 720px; margin: 0 auto; padding: 0 16px 24px; }
+  .pick { background: #1e293b; border-radius: 8px; padding: 12px; margin: 8px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Zoha AI</h1>
+  <p class="sub">Your caring friend &bull; Created by Hamza Irshad, developed by HBI Developers</p>
+</header>
+
+<div class="character" id="character" aria-label="Zoha, animated character">🌸</div>
+<div class="emotion" id="emotion">Caring…</div>
+
+<div class="chat" id="chat">
+  <p><strong>Zoha:</strong> Assalam-o-Alaikum Patrick, aaj aap kaise hain? Aap ki tabiyat kaisi hai, aap ne khana khaya, aaram kiya aur paani piya?</p>
+</div>
+
+<div class="row">
+  <input id="input" type="text" placeholder="Talk to Zoha… she listens first." aria-label="Talk to Zoha">
+  <button onclick="send()">Send</button>
+</div>
+
+<div class="controls">
+  <button onclick="talk()">🎙 Hold to Talk</button>
+  <button id="muteBtn" class="secondary" onclick="toggleMute()">🔇 Mute</button>
+  <button class="secondary" onclick="showStudio()">Studio</button>
+  <button class="secondary" onclick="showPicks()">Daily Picks</button>
+  <button class="secondary" onclick="quickLaunch()">Quick Launch</button>
+</div>
+
+<div class="picks" id="picks"></div>
+
+<p class="note">
+  Honest note: the microphone needs one tap to start — browsers and Windows cannot
+  listen before that tap. Use Mute to stop Zoha listening. Zoha speaks with
+  Microsoft natural voices first (Uzma for Urdu, Swara for Hindi, Aria for English)
+  when they are on your Windows PC. She never claims she opened or played anything
+  unless you clearly ask her to play that exact song.
+</p>
+
+<script>
+  let muted = false;
+  function add(who, text) {
+    const chat = document.getElementById('chat');
+    const p = document.createElement('p');
+    p.innerHTML = '<strong>' + who + ':</strong> ' + text;
+    chat.appendChild(p);
+  }
+  function send() {
+    const input = document.getElementById('input');
+    const text = input.value.trim();
+    if (!text) return;
+    add('You', text);
+    input.value = '';
+    // Listen-first reply: reflect, then ask about health in Urdu.
+    add('Zoha', 'Main sun rahi hoon — aap ne kaha: ' + text + '. Aap ka din kaisa raha, aur aap ki tabiyat kaisi hai?');
+    document.getElementById('emotion').textContent = 'Caring…';
+    if (!muted && 'speechSynthesis' in window) {
+      const u = new SpeechSynthesisUtterance('Main sun rahi hoon. Aap ka din kaisa raha?');
+      const voices = speechSynthesis.getVoices();
+      const natural = voices.find(v => /Uzma|Swara|Aria|Natural/i.test(v.name));
+      if (natural) u.voice = natural;
+      u.rate = 0.95;
+      speechSynthesis.speak(u);
+    }
+  }
+  function talk() {
+    add('Zoha', 'I am listening… please tap and speak, or type your message — I am listening.');
+  }
+  function toggleMute() {
+    muted = !muted;
+    document.getElementById('muteBtn').textContent = muted ? '🔊 Unmute' : '🔇 Mute';
+    add('Zoha', muted ? 'I am muted now, I will not listen.' : 'I am listening again.');
+  }
+  function showStudio() {
+    alert('Zoha AI — Studio\n\nVoice: Microsoft natural voices first (Uzma / Swara / Aria)\nLanguage: Urdu (default), Hindi, English, Roman Hindi/Urdu\nMemory: your Memory Vault on your PC\nCreated by Hamza Irshad, developed by HBI Developers');
+  }
+  function showPicks() {
+    document.getElementById('picks').innerHTML =
+      '<h2>Your 3 Daily Picks</h2>' +
+      '<div class="pick"><strong>1. For You:</strong> From your memory — take a calm moment today.</div>' +
+      '<div class="pick"><strong>2. Technology:</strong> A kind use of AI on Windows — a character that listens first.</div>' +
+      '<div class="pick"><strong>3. World:</strong> Something good from the world today.</div>';
+  }
+  function quickLaunch() {
+    add('Zoha', 'Quick Launch: Notepad, Calculator, Browser and YouTube are ready in the desktop app.');
+  }
+  document.getElementById('input').addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+</script>
+</body>
+</html>
