@@ -1,5 +1,1 @@
-name: Build Zoha AI EXE Windows
-
-on: push: branches: [ main ] workflow_dispatch: jobs: build-exe: runs-on: windows-latest steps: - name: Check out code uses: actions/checkout@v4 - name: Set up Python uses: actions/setup-python@v5 with: python-version: '3.11' - name: Install requirements run: python -m pip install --upgrade pip pip install -r requirements.txt - name: Check the code parses run: python -m py_compile main.py zoha/init.py zoha/brain.py zoha/memory.py zoha/voice.py zoha/skills.py - name: Build the EXE with PyInstaller run: pyinstaller --onefile --windowed --name ZohaAI --add-data ui;ui main.py - name: Upload the EXE uses: actions/upload-artifact@v4 with: name: ZohaAI-Windows path: dist/ZohaAI.exe if-no-files-found: error
-
-You:
+name: Build Zoha AI EXE Windows on push branches main workflow_dispatch jobs build-exe runs-on windows-latest steps checkout code, set up Python, install requirements, check code, build EXE, upload artifact
