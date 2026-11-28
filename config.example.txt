@@ -1,0 +1,14 @@
+# Copy this file to config.txt and fill in your own values.
+# Never commit your real config.txt — it is in .gitignore.
+
+# Your name — Zoha will greet you by this name.
+USER_NAME=Patrick
+
+# Home language: ur (Urdu, default), hi (Hindi), en (English), rom (Roman Hindi/Urdu)
+LANGUAGE=ur
+
+# Voice: microsoft-natural (preferred), device-fallback
+VOICE_MODE=microsoft-natural
+
+# Mic: always-ready by default. Mute is a button in the app, not a config change.
+MIC_ALWAYS_READY=true
