@@ -1,0 +1,13 @@
+# Zoha AI — ignore local / private files
+__pycache__/
+*.py[cod]
+*.exe
+*.log
+config.txt
+.zoha-ai/
+dist/
+build/
+*.spec
+venv/
+.venv/
+.DS_Store
